@@ -1,4 +1,4 @@
-package dev.sebastiano.jewel.ijplugin
+package com.efe.figmaView
 
 import com.intellij.DynamicBundle
 import org.jetbrains.annotations.NonNls

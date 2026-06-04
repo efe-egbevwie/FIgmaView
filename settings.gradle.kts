@@ -1,1 +1,1 @@
-rootProject.name = "Jewel IJP Plugin"
+rootProject.name = "Figma View"

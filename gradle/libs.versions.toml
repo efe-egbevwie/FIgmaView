@@ -1,6 +1,6 @@
 [versions]
 # libraries
-compose-multiplatform = "1.7.1" # aligned with IJP
+compose-multiplatform = "1.9.3" # aligned with IJP
 junit = "4.13.2"
 
 # plugins

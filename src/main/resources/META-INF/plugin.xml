@@ -1,13 +1,11 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>dev.sebastiano.jewel.ijplugin</id>
-    <name>Jewel IJP Plug‍in Template</name>
-    <vendor>Sebastiano Poggi</vendor>
+    <id>com.efe.figmaView</id>
+    <name>Figma View</name>
+    <vendor>efe-egbevwie</vendor>
 
     <description><![CDATA[
-        Shows how you can build an IJP Plugin that supports IJP 251+ and uses the platform's
-        <a href="https://github.com/JetBrains/intellij-community/tree/master/platform/jewel">Jewel</a> and
-        Compose dependencies.
+        View figma files in an embedded JCEF browser
     ]]></description>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
@@ -22,6 +20,21 @@
     </dependencies>
 
     <actions resource-bundle="messages.MyBundle">
-        <action id="dev.sebastiano.jewel.ijplugin.demo" class="dev.sebastiano.jewel.ijplugin.ComposeSampleAction"/>
+        <action id="dev.sebastiano.jewel.ijplugin.demo" class="com.efe.figmaView.ComposeSampleAction"/>
     </actions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <jcef.appRequiredArgumentsProvider  implementation="com.efe.figmaView.toolwindow.JcefArgumentsProvider"/>
+
+        <codeInsight.lineMarkerProvider language=""
+                                        implementationClass="com.efe.figmaView.gutter.FigmaCommentLineMarkerProvider"/>
+
+        <toolWindow id="FigmaView"
+                    anchor="left"
+                    secondary="false"
+                    canCloseContents="true"
+                    icon="/icons/figmaToolWindow.svg"
+                    factoryClass="com.efe.figmaView.toolwindow.FigmaToolWindowFactory"/>
+
+    </extensions>
 </idea-plugin>
